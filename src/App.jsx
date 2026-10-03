@@ -1,5 +1,6 @@
 import { useState } from "react";
 import CategoryOverview from "./components/CategoryOverview";
+import DeleteConfirmModal from "./components/DeleteConfirmModal";
 import ExpenseList from "./components/ExpenseList";
 import ExpenseModal from "./components/ExpenseModal";
 import FilterBar from "./components/FilterBar";
@@ -23,10 +24,18 @@ const App = () => {
   const [editingId, setEditingId] = useState(null);
   const [errors, setErrors] = useState({});
   const [search, setSearch] = useState("");
+  const [deleteExpense, setDeleteExpense] = useState(null);
 
   function handleCloseExpenseModal() {
     setShowAddExpenseModal(false);
   }
+  const remove = (expense) => {
+    setDeleteExpense(expense);
+  };
+  const confirmDelete = () => {
+    setExpenses(expenses.filter((item) => item.id !== deleteExpense.id));
+    setDeleteExpense(null);
+  };
   return (
     <>
       <Header
@@ -45,6 +54,7 @@ const App = () => {
           setEditingId={setEditingId}
           setFormData={setFormData}
           setShowAddExpenseModal={setShowAddExpenseModal}
+          onRemove={remove}
         />
       </main>
       {showAddExpenseModal && (
@@ -63,6 +73,12 @@ const App = () => {
         />
       )}
       <Footer />
+      {deleteExpense && (
+        <DeleteConfirmModal
+          onCancel={() => setDeleteExpense(null)}
+          onConfirm={confirmDelete}
+        />
+      )}
     </>
   );
 };

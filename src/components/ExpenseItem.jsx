@@ -1,10 +1,9 @@
 export default function ExpenseItem({
-  expenses,
-  setExpenses,
   expense,
   setEditingId,
   setFormData,
   setShowAddExpenseModal,
+  onRemove,
 }) {
   const handleEdit = () => {
     setEditingId(expense.id);
@@ -17,13 +16,7 @@ export default function ExpenseItem({
       note: expense.note,
     });
   };
-  const remove = () => {
-    const confirmDelete = window.confirm("Delete this project?");
 
-    if (!confirmDelete) return;
-
-    setExpenses(expenses.filter((item) => item.id !== expense.id));
-  };
   const categoryMeta = {
     Shopping: {
       icon: "🛍️",
@@ -149,7 +142,7 @@ export default function ExpenseItem({
 
           <button
             title="Delete Expense"
-            onClick={remove}
+            onClick={() => onRemove(expense)}
             className="p-2 rounded-xl bg-[#FFF5E6] hover:bg-[#DC2626]/15 hover:text-[#DC2626] text-[#111827] border border-[#111827]/10 transition-colors cursor-pointer"
           >
             <svg

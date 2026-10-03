@@ -8,6 +8,7 @@ export default function ExpenseList({
   setFormData,
   setShowAddExpenseModal,
   search,
+  onRemove,
 }) {
   let filtered = [...expenses];
 
@@ -50,6 +51,7 @@ export default function ExpenseList({
             setEditingId={setEditingId}
             setFormData={setFormData}
             setShowAddExpenseModal={setShowAddExpenseModal}
+            onRemove={onRemove}
           />
         ))}
       </div>

@@ -1,8 +1,8 @@
-export default function DeleteConfirmModal() {
+export default function DeleteConfirmModal({ onCancel, onConfirm }) {
   return (
     <div
       id="deleteConfirmModal"
-      className="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-[#111827]/50 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/50 backdrop-blur-xs"
     >
       <div className="bg-white rounded-3xl max-w-sm w-full p-6 border border-[#111827]/15 shadow-2xl text-center">
         <div className="w-14 h-14 mx-auto rounded-2xl bg-[#DC2626]/10 text-[#DC2626] flex items-center justify-center mb-4">
@@ -31,13 +31,13 @@ export default function DeleteConfirmModal() {
         </p>
         <div className="flex items-center justify-center gap-3">
           <button
-            id="cancelDeleteBtn"
+            onClick={onCancel}
             className="w-full py-2.5 rounded-xl text-xs font-semibold text-[#111827] bg-[#FFF5E6] hover:bg-[#FAD4C0]/40 transition-all cursor-pointer"
           >
             Cancel
           </button>
           <button
-            id="confirmDeleteBtn"
+            onClick={onConfirm}
             className="w-full py-2.5 rounded-xl text-xs font-semibold text-white bg-[#DC2626] hover:bg-[#b91c1c] transition-all shadow-sm cursor-pointer"
           >
             Delete
