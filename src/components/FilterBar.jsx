@@ -1,6 +1,17 @@
 import SearchBar from "./SearchBar";
 
-export default function FilterBar({ search, setSearch }) {
+export default function FilterBar({
+  search,
+  setSearch,
+  sort,
+  setSort,
+  category,
+  setCategory,
+}) {
+  const resetFilters = () => {
+    setCategory("ALL");
+    setSort("default");
+  };
   return (
     <section className="bg-white rounded-3xl p-5 sm:p-6 border border-[#111827]/10 shadow-sm space-y-4">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -13,49 +24,58 @@ export default function FilterBar({ search, setSearch }) {
           id="categoryFilterContainer"
         >
           <button
+            value="ALL"
+            onClick={(e) => setCategory(e.target.value)}
             data-category="All"
             className="filter-pill active px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#111827] text-white transition-all cursor-pointer shadow-sm"
           >
             All Categories
           </button>
           <button
-            data-category="Food"
+            value="Food"
+            onClick={(e) => setCategory(e.target.value)}
             className="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#FFF5E6] hover:bg-[#FAD4C0]/50 text-[#111827] transition-all cursor-pointer border border-[#111827]/10"
           >
             🍱 Food
           </button>
           <button
-            data-category="Rent"
+            value="Rent"
+            onClick={(e) => setCategory(e.target.value)}
             className="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#FFF5E6] hover:bg-[#FAD4C0]/50 text-[#111827] transition-all cursor-pointer border border-[#111827]/10"
           >
             🏠 Rent
           </button>
           <button
-            data-category="Entertainment"
+            value="Entertainment"
+            onClick={(e) => setCategory(e.target.value)}
             className="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#FFF5E6] hover:bg-[#FAD4C0]/50 text-[#111827] transition-all cursor-pointer border border-[#111827]/10"
           >
             🎬 Entertainment
           </button>
           <button
-            data-category="Medical"
+            value="Medical"
+            onClick={(e) => setCategory(e.target.value)}
             className="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#FFF5E6] hover:bg-[#FAD4C0]/50 text-[#111827] transition-all cursor-pointer border border-[#111827]/10"
           >
             💊 Medical
           </button>
           <button
-            data-category="Utilities"
+            value="Utilities"
+            onClick={(e) => setCategory(e.target.value)}
             className="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#FFF5E6] hover:bg-[#FAD4C0]/50 text-[#111827] transition-all cursor-pointer border border-[#111827]/10"
           >
             ⚡ Utilities
           </button>
           <button
-            data-category="Shopping"
+            value="Shopping"
+            onClick={(e) => setCategory(e.target.value)}
             className="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#FFF5E6] hover:bg-[#FAD4C0]/50 text-[#111827] transition-all cursor-pointer border border-[#111827]/10"
           >
             🛍️ Shopping
           </button>
           <button
-            data-category="Other"
+            value="Other"
+            onClick={(e) => setCategory(e.target.value)}
             className="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#FFF5E6] hover:bg-[#FAD4C0]/50 text-[#111827] transition-all cursor-pointer border border-[#111827]/10"
           >
             ✨ Other
@@ -67,7 +87,8 @@ export default function FilterBar({ search, setSearch }) {
             <span className="font-medium whitespace-nowrap">Sort by:</span>
             <div className="relative">
               <select
-                id="sortBySelect"
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
                 className="appearance-none bg-[#FFF5E6] border border-[#111827]/15 text-[#111827] text-xs font-semibold rounded-xl pl-3 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-[#80A1C1] cursor-pointer"
               >
                 <option value="date-desc">Date: Newest First</option>
@@ -94,7 +115,7 @@ export default function FilterBar({ search, setSearch }) {
           </div>
 
           <button
-            id="resetFiltersBtn"
+            onClick={resetFilters}
             title="Reset filters and sorting"
             className="p-2 rounded-xl bg-[#FFF5E6] hover:bg-[#FAD4C0]/50 text-[#111827] border border-[#111827]/10 transition-all cursor-pointer"
           >

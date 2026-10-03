@@ -9,6 +9,8 @@ export default function ExpenseList({
   setShowAddExpenseModal,
   search,
   onRemove,
+  sort,
+  category,
 }) {
   let filtered = [...expenses];
 
@@ -19,6 +21,34 @@ export default function ExpenseList({
     (expense.title || "").toLowerCase().includes((search || "").toLowerCase()),
   );
 
+  /* Category */
+  if (category !== "ALL") {
+    filtered = filtered.filter((expense) => expense.category === category);
+  }
+
+  /* Sort */
+  switch (sort) {
+    case "date-desc":
+      filtered.sort((a, b) => b.date.localeCompare(a.date));
+      break;
+
+    case "date-asc":
+      filtered.sort((a, b) => a.date.localeCompare(b.date));
+      break;
+
+    case "amount-desc":
+      filtered.sort((a, b) => b.amount - a.amount);
+      break;
+
+    case "amount-asc":
+      filtered.sort((a, b) => a.amount - b.amount);
+      break;
+
+    default:
+      break;
+  }
+
+  /* empty state */
   if (!filtered.length) {
     return <EmptyState setShowAddExpenseModal={setShowAddExpenseModal} />;
   }

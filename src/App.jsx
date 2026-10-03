@@ -25,6 +25,8 @@ const App = () => {
   const [errors, setErrors] = useState({});
   const [search, setSearch] = useState("");
   const [deleteExpense, setDeleteExpense] = useState(null);
+  const [sort, setSort] = useState("default");
+  const [category, setCategory] = useState("ALL");
 
   function handleCloseExpenseModal() {
     setShowAddExpenseModal(false);
@@ -46,7 +48,14 @@ const App = () => {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <Summary expenses={expenses} />
         <CategoryOverview expenses={expenses} />
-        <FilterBar search={search} setSearch={setSearch} />
+        <FilterBar
+          search={search}
+          setSearch={setSearch}
+          sort={sort}
+          setSort={setSort}
+          category={category}
+          setCategory={setCategory}
+        />
         <ExpenseList
           search={search}
           expenses={expenses}
@@ -55,6 +64,8 @@ const App = () => {
           setFormData={setFormData}
           setShowAddExpenseModal={setShowAddExpenseModal}
           onRemove={remove}
+          sort={sort}
+          category={category}
         />
       </main>
       {showAddExpenseModal && (
