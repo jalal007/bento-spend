@@ -1,4 +1,14 @@
-export default function Summary() {
+export default function Summary({ expenses }) {
+  const totalEntries = expenses.length;
+
+  const totalExpense = expenses.reduce(
+    (total, expense) => total + Number(expense.amount),
+    0,
+  );
+
+  const totalRemaining = 4000 - totalExpense;
+  const totalPercentage = ((totalExpense / 4000) * 100).toFixed(2);
+
   return (
     <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
       <div className="bg-white rounded-3xl p-6 border border-[#111827]/10 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
@@ -29,7 +39,7 @@ export default function Summary() {
             className="text-3xl font-extrabold font-mono text-[#111827] tracking-tight"
             id="totalExpenseDisplay"
           >
-            $2,845.00
+            ${totalExpense.toLocaleString()}
           </div>
         </div>
         <div className="mt-4 pt-3 border-t border-[#111827]/5 flex items-center justify-between text-xs text-[#6B7280]">
@@ -81,7 +91,7 @@ export default function Summary() {
             className="text-3xl font-extrabold font-mono text-[#111827] tracking-tight"
             id="totalEntriesDisplay"
           >
-            6 Items
+            {totalEntries} Items
           </div>
         </div>
         <div className="mt-4 pt-3 border-t border-[#111827]/5 flex items-center justify-between text-xs text-[#6B7280]">
@@ -99,7 +109,7 @@ export default function Summary() {
               Monthly Budget Target
             </span>
             <h3 className="text-xl font-bold text-[#111827] mt-0.5">
-              $4,000.00 Limit
+              $4,000 Limit
             </h3>
           </div>
           <div className="text-right">
@@ -108,20 +118,25 @@ export default function Summary() {
               className="text-lg font-bold font-mono text-[#16A34A]"
               id="budgetRemainingDisplay"
             >
-              $1,155.00
+              <span className={totalRemaining < 0 ? "text-red-800" : ""}>
+                {totalRemaining < 0 ? "-$" : "$"}
+                {Math.abs(totalRemaining).toLocaleString()}
+              </span>
             </p>
           </div>
         </div>
 
         <div className="my-4">
           <div className="flex items-center justify-between text-xs font-medium text-[#111827] mb-1.5">
-            <span>Spent: 71.1%</span>
-            <span>Limit: $4,000.00</span>
+            <span>Spent: {totalPercentage}%</span>
+            <span>Limit: $4,000</span>
           </div>
+
           <div className="w-full bg-white/70 h-3 rounded-full overflow-hidden p-0.5 border border-[#111827]/10">
             <div
               id="budgetProgressBar"
-              className="bg-[#111827] h-full rounded-full transition-all duration-500 w-[71.1%]"
+              className="bg-[#111827] h-full rounded-full transition-all duration-500"
+              style={{ width: `${totalPercentage}%` }}
             ></div>
           </div>
         </div>

@@ -72,6 +72,7 @@ export default function ExpenseModal({
 
       setExpenses(updatedExpenses);
       clearForm();
+      setShowAddExpenseModal(false);
       return;
     }
 
@@ -110,7 +111,7 @@ export default function ExpenseModal({
             </div>
             <div>
               <h3 className="text-lg font-bold text-[#111827]" id="modalTitle">
-                Add New Expense
+                {editingId ? "Update" : "Add New"} Expense
               </h3>
               <p className="text-xs text-[#6B7280]" id="modalSubtitle">
                 Enter details to record this transaction
@@ -308,7 +309,7 @@ export default function ExpenseModal({
               Cancel
             </button>
             <button className="px-6 py-2.5 rounded-xl text-sm font-semibold text-[#111827] bg-[#FAD4C0] hover:bg-[#f5c0a7] active:scale-[0.98] transition-all shadow-sm border border-[#111827]/10 cursor-pointer">
-              Save Expense
+              {editingId ? "Update" : "Save Expense"}
             </button>
           </div>
         </form>

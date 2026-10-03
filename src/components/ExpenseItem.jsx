@@ -1,4 +1,29 @@
-export default function ExpenseItem({ expense }) {
+export default function ExpenseItem({
+  expenses,
+  setExpenses,
+  expense,
+  setEditingId,
+  setFormData,
+  setShowAddExpenseModal,
+}) {
+  const handleEdit = () => {
+    setEditingId(expense.id);
+    setShowAddExpenseModal(true);
+    setFormData({
+      title: expense.title,
+      amount: expense.amount,
+      category: expense.category,
+      date: expense.date,
+      note: expense.note,
+    });
+  };
+  const remove = () => {
+    const confirmDelete = window.confirm("Delete this project?");
+
+    if (!confirmDelete) return;
+
+    setExpenses(expenses.filter((item) => item.id !== expense.id));
+  };
   const categoryMeta = {
     Shopping: {
       icon: "🛍️",
@@ -38,14 +63,14 @@ export default function ExpenseItem({ expense }) {
 
     Education: {
       icon: "📚",
-      iconClass: "bg-red-50 border-red-200",
-      tagClass: "bg-red-50 text-[#DC2626] border-red-200",
+      iconClass: "bg-sky-50 border-sky-200",
+      tagClass: "bg-sky-50 text-[#2596be] border-sky-200",
     },
 
     Other: {
       icon: "✨",
-      iconClass: "bg-amber-50 border-amber-200",
-      tagClass: "bg-amber-50 text-[#D97706] border-amber-200",
+      iconClass: "bg-amber-50 border-amber-250",
+      tagClass: "bg-amber-50 text-[#D97706] border-amber-250",
     },
   };
   const meta = categoryMeta[expense.category];
@@ -103,6 +128,7 @@ export default function ExpenseItem({ expense }) {
         <div className="flex items-center gap-1.5">
           <button
             title="Edit Expense"
+            onClick={handleEdit}
             className="p-2 rounded-xl bg-[#FFF5E6] hover:bg-[#FAD4C0] text-[#111827] border border-[#111827]/10 transition-colors cursor-pointer"
           >
             <svg
@@ -123,6 +149,7 @@ export default function ExpenseItem({ expense }) {
 
           <button
             title="Delete Expense"
+            onClick={remove}
             className="p-2 rounded-xl bg-[#FFF5E6] hover:bg-[#DC2626]/15 hover:text-[#DC2626] text-[#111827] border border-[#111827]/10 transition-colors cursor-pointer"
           >
             <svg

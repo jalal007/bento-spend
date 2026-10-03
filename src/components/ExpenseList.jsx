@@ -6,11 +6,20 @@ export default function ExpenseList({
   setExpenses,
   setEditingId,
   setFormData,
+  setShowAddExpenseModal,
+  search,
 }) {
   let filtered = [...expenses];
 
+  const totalEntries = expenses.length;
+
+  /* Search */
+  filtered = filtered.filter((expense) =>
+    (expense.title || "").toLowerCase().includes((search || "").toLowerCase()),
+  );
+
   if (!filtered.length) {
-    return <EmptyState />;
+    return <EmptyState setShowAddExpenseModal={setShowAddExpenseModal} />;
   }
   return (
     <section className="space-y-4">
@@ -23,7 +32,7 @@ export default function ExpenseList({
             id="activeCountBadge"
             className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#80A1C1]/20 text-[#111827]"
           >
-            6 Records
+            {totalEntries} Records
           </span>
         </div>
         <div className="text-xs text-[#6B7280]">
@@ -36,9 +45,11 @@ export default function ExpenseList({
           <ExpenseItem
             key={expense.id}
             expense={expense}
+            expenses={expenses}
             setExpenses={setExpenses}
             setEditingId={setEditingId}
             setFormData={setFormData}
+            setShowAddExpenseModal={setShowAddExpenseModal}
           />
         ))}
       </div>

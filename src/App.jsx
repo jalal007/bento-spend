@@ -22,22 +22,29 @@ const App = () => {
   const [formData, setFormData] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
   const [errors, setErrors] = useState({});
+  const [search, setSearch] = useState("");
 
   function handleCloseExpenseModal() {
     setShowAddExpenseModal(false);
   }
   return (
     <>
-      <Header onAddExpense={() => setShowAddExpenseModal(true)} />
+      <Header
+        search={search}
+        setSearch={setSearch}
+        onAddExpense={() => setShowAddExpenseModal(true)}
+      />
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <Summary />
-        <CategoryOverview />
-        <FilterBar />
+        <Summary expenses={expenses} />
+        <CategoryOverview expenses={expenses} />
+        <FilterBar search={search} setSearch={setSearch} />
         <ExpenseList
+          search={search}
           expenses={expenses}
           setExpenses={setExpenses}
           setEditingId={setEditingId}
           setFormData={setFormData}
+          setShowAddExpenseModal={setShowAddExpenseModal}
         />
       </main>
       {showAddExpenseModal && (

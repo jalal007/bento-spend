@@ -1,4 +1,28 @@
-export default function CategoryOverview() {
+export default function CategoryOverview({ expenses }) {
+  const totalFood = expenses
+    .filter((expense) => expense.category === "Food")
+    .reduce((total, expense) => total + Number(expense.amount), 0);
+
+  const totalMedical = expenses
+    .filter((expense) => expense.category === "Medical")
+    .reduce((total, expense) => total + Number(expense.amount), 0);
+
+  const totalEntertainment = expenses
+    .filter((expense) => expense.category === "Entertainment")
+    .reduce((total, expense) => total + Number(expense.amount), 0);
+
+  const totalRent = expenses
+    .filter((expense) => expense.category === "Rent")
+    .reduce((total, expense) => total + Number(expense.amount), 0);
+
+  const totalShopping = expenses
+    .filter((expense) => expense.category === "Shopping")
+    .reduce((total, expense) => total + Number(expense.amount), 0);
+
+  const totalUtilities = expenses
+    .filter((expense) => expense.category === "Utilities")
+    .reduce((total, expense) => total + Number(expense.amount), 0);
+
   return (
     <section className="bg-white rounded-3xl p-6 border border-[#111827]/10 shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
@@ -25,7 +49,7 @@ export default function CategoryOverview() {
             className="text-sm font-bold font-mono text-[#111827] mt-1"
             id="cat-food-total"
           >
-            $420.00
+            ${totalFood.toLocaleString()}
           </span>
         </div>
         <div className="p-3 bg-[#FFF5E6] rounded-2xl border border-[#111827]/5 flex flex-col justify-between">
@@ -34,7 +58,7 @@ export default function CategoryOverview() {
             className="text-sm font-bold font-mono text-[#111827] mt-1"
             id="cat-rent-total"
           >
-            $1,200.00
+            ${totalRent.toLocaleString()}
           </span>
         </div>
         <div className="p-3 bg-[#FFF5E6] rounded-2xl border border-[#111827]/5 flex flex-col justify-between">
@@ -45,7 +69,7 @@ export default function CategoryOverview() {
             className="text-sm font-bold font-mono text-[#111827] mt-1"
             id="cat-ent-total"
           >
-            $150.00
+            ${totalEntertainment.toLocaleString()}
           </span>
         </div>
         <div className="p-3 bg-[#FFF5E6] rounded-2xl border border-[#111827]/5 flex flex-col justify-between">
@@ -54,7 +78,7 @@ export default function CategoryOverview() {
             className="text-sm font-bold font-mono text-[#111827] mt-1"
             id="cat-med-total"
           >
-            $375.00
+            ${totalMedical.toLocaleString()}
           </span>
         </div>
         <div className="p-3 bg-[#FFF5E6] rounded-2xl border border-[#111827]/5 flex flex-col justify-between">
@@ -65,7 +89,7 @@ export default function CategoryOverview() {
             className="text-sm font-bold font-mono text-[#111827] mt-1"
             id="cat-util-total"
           >
-            $220.00
+            ${totalUtilities.toLocaleString()}
           </span>
         </div>
         <div className="p-3 bg-[#FFF5E6] rounded-2xl border border-[#111827]/5 flex flex-col justify-between">
@@ -76,7 +100,7 @@ export default function CategoryOverview() {
             className="text-sm font-bold font-mono text-[#111827] mt-1"
             id="cat-shop-total"
           >
-            $480.00
+            ${totalShopping.toLocaleString()}
           </span>
         </div>
       </div>
