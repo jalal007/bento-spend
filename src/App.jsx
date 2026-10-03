@@ -1,5 +1,63 @@
+import { useState } from "react";
+import CategoryOverview from "./components/CategoryOverview";
+import ExpenseList from "./components/ExpenseList";
+import ExpenseModal from "./components/ExpenseModal";
+import FilterBar from "./components/FilterBar";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import Summary from "./components/Summary";
+import { initialExpenses } from "./data/data";
+const emptyForm = {
+  title: "",
+  amount: "",
+  category: "",
+  date: "",
+  note: "",
+};
+
 const App = () => {
-  return <div className="bg-amber-300 text-center text-6xl">App</div>;
+  const [expenses, setExpenses] = useState(initialExpenses);
+  const [showAddExpenseModal, setShowAddExpenseModal] = useState(false);
+
+  const [formData, setFormData] = useState(emptyForm);
+  const [editingId, setEditingId] = useState(null);
+  const [errors, setErrors] = useState({});
+
+  function handleCloseExpenseModal() {
+    setShowAddExpenseModal(false);
+  }
+  return (
+    <>
+      <Header onAddExpense={() => setShowAddExpenseModal(true)} />
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <Summary />
+        <CategoryOverview />
+        <FilterBar />
+        <ExpenseList
+          expenses={expenses}
+          setExpenses={setExpenses}
+          setEditingId={setEditingId}
+          setFormData={setFormData}
+        />
+      </main>
+      {showAddExpenseModal && (
+        <ExpenseModal
+          expenses={expenses}
+          setExpenses={setExpenses}
+          onCloseExpense={handleCloseExpenseModal}
+          formData={formData}
+          setFormData={setFormData}
+          editingId={editingId}
+          setEditingId={setEditingId}
+          errors={errors}
+          setErrors={setErrors}
+          emptyForm={emptyForm}
+          setShowAddExpenseModal={setShowAddExpenseModal}
+        />
+      )}
+      <Footer />
+    </>
+  );
 };
 
 export default App;
