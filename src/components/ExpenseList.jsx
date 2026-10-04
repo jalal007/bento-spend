@@ -1,5 +1,6 @@
 import EmptyState from "./EmptyState";
 import ExpenseItem from "./ExpenseItem";
+import NotFoundState from "./NotFoundState";
 
 export default function ExpenseList({
   expenses,
@@ -11,13 +12,14 @@ export default function ExpenseList({
   onRemove,
   sort,
   category,
+  setSearch,
 }) {
   let filtered = [...expenses];
 
   const totalEntries = expenses.length;
 
   /* Search */
-  filtered = filtered.filter((expense) =>
+  const searchResult = filtered.filter((expense) =>
     (expense.title || "").toLowerCase().includes((search || "").toLowerCase()),
   );
 
@@ -46,6 +48,10 @@ export default function ExpenseList({
 
     default:
       break;
+  }
+
+  if (!searchResult.length) {
+    return <NotFoundState setSearch={setSearch} />;
   }
 
   /* empty state */

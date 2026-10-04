@@ -58,6 +58,7 @@ const App = () => {
         />
         <ExpenseList
           search={search}
+          setSearch={setSearch}
           expenses={expenses}
           setExpenses={setExpenses}
           setEditingId={setEditingId}
