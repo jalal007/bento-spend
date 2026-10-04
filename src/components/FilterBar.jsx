@@ -5,7 +5,6 @@ export default function FilterBar({
   setSearch,
   sort,
   setSort,
-  category,
   setCategory,
 }) {
   const resetFilters = () => {

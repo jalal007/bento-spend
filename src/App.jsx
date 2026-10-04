@@ -67,6 +67,8 @@ const App = () => {
           onRemove={remove}
           sort={sort}
           category={category}
+          setSort={setSort}
+          setCategory={setCategory}
         />
       </main>
       {showAddExpenseModal && (

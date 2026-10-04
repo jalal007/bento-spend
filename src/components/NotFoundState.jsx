@@ -1,5 +1,10 @@
 import NotFoundLogo from "../assets/not-found.svg";
-export default function NotFoundState({ setSearch }) {
+export default function NotFoundState({ setSearch, setCategory, setSort }) {
+  const resetFilters = () => {
+    setCategory("ALL");
+    setSort("default");
+    setSearch("");
+  };
   return (
     <div className="bg-white rounded-3xl p-12 text-center border border-[#111827]/10">
       <img
@@ -15,7 +20,7 @@ export default function NotFoundState({ setSearch }) {
         No expense transactions matched your search query or filter criteria.
       </p>
       <button
-        onClick={() => setSearch("")}
+        onClick={resetFilters}
         className="inline-flex items-center gap-2 bg-[#FFF5E6] hover:bg-[#FAD4C0] text-[#111827] border border-[#111827]/15 px-4 py-2 rounded-xl font-semibold text-xs transition-all cursor-pointer"
       >
         <span>Clear Search & Filters</span>

@@ -13,15 +13,19 @@ export default function ExpenseList({
   sort,
   category,
   setSearch,
+  setSort,
+  setCategory,
 }) {
   let filtered = [...expenses];
 
   const totalEntries = expenses.length;
 
   /* Search */
-  const searchResult = filtered.filter((expense) =>
-    (expense.title || "").toLowerCase().includes((search || "").toLowerCase()),
-  );
+  if (search) {
+    filtered = filtered.filter((expense) =>
+      (expense.title || "").toLowerCase().includes(search.toLowerCase()),
+    );
+  }
 
   /* Category */
   if (category !== "ALL") {
@@ -39,24 +43,31 @@ export default function ExpenseList({
       break;
 
     case "amount-desc":
-      filtered.sort((a, b) => b.amount - a.amount);
+      filtered.sort((a, b) => Number(b.amount) - Number(a.amount));
       break;
 
     case "amount-asc":
-      filtered.sort((a, b) => a.amount - b.amount);
+      filtered.sort((a, b) => Number(a.amount) - Number(b.amount));
       break;
 
     default:
       break;
   }
 
-  if (!searchResult.length) {
-    return <NotFoundState setSearch={setSearch} />;
+  /* Empty State */
+  if (!expenses.length) {
+    return <EmptyState setShowAddExpenseModal={setShowAddExpenseModal} />;
   }
 
-  /* empty state */
+  /* Not Found State */
   if (!filtered.length) {
-    return <EmptyState setShowAddExpenseModal={setShowAddExpenseModal} />;
+    return (
+      <NotFoundState
+        setSearch={setSearch}
+        setSort={setSort}
+        setCategory={setCategory}
+      />
+    );
   }
   return (
     <section className="space-y-4">
