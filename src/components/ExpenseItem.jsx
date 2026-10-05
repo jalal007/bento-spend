@@ -56,9 +56,11 @@ export default function ExpenseItem({
               </svg>
               {expense.date}
             </span>
-            <span className="hidden sm:inline-block truncate max-w-xs">
-              • {expense.note}
-            </span>
+            {expense.note && (
+              <span className="hidden sm:inline-block truncate max-w-xs">
+                • {expense.note}
+              </span>
+            )}
           </div>
         </div>
       </div>
