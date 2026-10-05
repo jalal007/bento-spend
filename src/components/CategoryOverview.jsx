@@ -1,4 +1,6 @@
-export default function CategoryOverview({ expenses }) {
+import { useExpenses } from "../context/ExpenseContext";
+export default function CategoryOverview() {
+  const { expenses } = useExpenses();
   const totalFood = expenses
     .filter((expense) => expense.category === "Food")
     .reduce((total, expense) => total + Number(expense.amount), 0);

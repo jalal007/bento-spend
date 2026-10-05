@@ -1,4 +1,6 @@
-export default function Summary({ expenses }) {
+import { useExpenses } from "../context/ExpenseContext";
+export default function Summary() {
+  const { expenses } = useExpenses();
   const totalEntries = expenses.length;
 
   const totalExpense = expenses.reduce(

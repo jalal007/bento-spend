@@ -1,3 +1,5 @@
+import { useExpenses } from "../context/ExpenseContext";
+
 const validateExpense = (form) => {
   const errors = {};
 
@@ -20,8 +22,6 @@ const validateExpense = (form) => {
 };
 
 export default function ExpenseModal({
-  expenses,
-  setExpenses,
   onCloseExpense,
   formData,
   setFormData,
@@ -32,6 +32,8 @@ export default function ExpenseModal({
   emptyForm,
   setShowAddExpenseModal,
 }) {
+  const { dispatch } = useExpenses();
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -52,6 +54,7 @@ export default function ExpenseModal({
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     const validationErrors = validateExpense(formData);
 
     if (Object.keys(validationErrors).length) {
@@ -60,28 +63,34 @@ export default function ExpenseModal({
     }
 
     if (editingId) {
-      const updatedExpenses = expenses.map((expense) =>
-        expense.id === editingId
-          ? {
-              ...expense,
-              ...formData,
-              budget: Number(formData.budget),
-            }
-          : expense,
-      );
+      dispatch({
+        type: "UPDATE_EXPENSE",
+        payload: {
+          id: editingId,
+          data: {
+            ...formData,
+            amount: Number(formData.amount),
+          },
+        },
+      });
 
-      setExpenses(updatedExpenses);
       clearForm();
       setShowAddExpenseModal(false);
+
       return;
     }
 
     const newExpense = {
-      id: Date.now(),
+      id: crypto.randomUUID(),
       ...formData,
+      amount: Number(formData.amount),
     };
 
-    setExpenses([newExpense, ...expenses]);
+    dispatch({
+      type: "ADD_EXPENSE",
+      payload: newExpense,
+    });
+
     clearForm();
     setShowAddExpenseModal(false);
   };

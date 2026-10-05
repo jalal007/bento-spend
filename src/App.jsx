@@ -7,7 +7,7 @@ import FilterBar from "./components/FilterBar";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Summary from "./components/Summary";
-import { initialExpenses } from "./data/data";
+import { useExpenses } from "./context/ExpenseContext";
 const emptyForm = {
   title: "",
   amount: "",
@@ -17,7 +17,7 @@ const emptyForm = {
 };
 
 const App = () => {
-  const [expenses, setExpenses] = useState(initialExpenses);
+  const { expenses, dispatch } = useExpenses();
   const [showAddExpenseModal, setShowAddExpenseModal] = useState(false);
 
   const [formData, setFormData] = useState(emptyForm);
@@ -35,7 +35,10 @@ const App = () => {
     setDeleteExpense(expense);
   };
   const confirmDelete = () => {
-    setExpenses(expenses.filter((item) => item.id !== deleteExpense.id));
+    dispatch({
+      type: "DELETE_EXPENSE",
+      payload: deleteExpense.id,
+    });
     setDeleteExpense(null);
   };
   return (
@@ -46,8 +49,8 @@ const App = () => {
         onAddExpense={() => setShowAddExpenseModal(true)}
       />
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <Summary expenses={expenses} />
-        <CategoryOverview expenses={expenses} />
+        <Summary />
+        <CategoryOverview />
         <FilterBar
           search={search}
           setSearch={setSearch}
@@ -59,8 +62,6 @@ const App = () => {
         <ExpenseList
           search={search}
           setSearch={setSearch}
-          expenses={expenses}
-          setExpenses={setExpenses}
           setEditingId={setEditingId}
           setFormData={setFormData}
           setShowAddExpenseModal={setShowAddExpenseModal}
@@ -73,8 +74,6 @@ const App = () => {
       </main>
       {showAddExpenseModal && (
         <ExpenseModal
-          expenses={expenses}
-          setExpenses={setExpenses}
           onCloseExpense={handleCloseExpenseModal}
           formData={formData}
           setFormData={setFormData}

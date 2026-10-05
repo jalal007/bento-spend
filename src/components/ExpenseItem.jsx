@@ -1,3 +1,4 @@
+import { categoryConfig } from "../config/categoryConfig";
 export default function ExpenseItem({
   expense,
   setEditingId,
@@ -17,56 +18,7 @@ export default function ExpenseItem({
     });
   };
 
-  const categoryMeta = {
-    Shopping: {
-      icon: "🛍️",
-      iconClass: "bg-emerald-50 border-emerald-200",
-      tagClass: "bg-emerald-50 text-[#16A34A] border-emerald-200",
-    },
-
-    Entertainment: {
-      icon: "🎬",
-      iconClass: "bg-purple-100 border-purple-200",
-      tagClass: "bg-purple-100 text-purple-900 border-purple-200",
-    },
-
-    Medical: {
-      icon: "💊",
-      iconClass: "bg-red-50 border-red-200",
-      tagClass: "bg-red-50 text-[#DC2626] border-red-200",
-    },
-
-    Utilities: {
-      icon: "⚡",
-      iconClass: "bg-amber-50 border-amber-200",
-      tagClass: "bg-amber-50 text-[#D97706] border-amber-200",
-    },
-
-    Food: {
-      icon: "🍱",
-      iconClass: "bg-[#FAD4C0]/40 border-[#FAD4C0]",
-      tagClass: "bg-[#FAD4C0]/40 text-[#111827] border-[#FAD4C0]",
-    },
-
-    Rent: {
-      icon: "🏠",
-      iconClass: "bg-[#80A1C1]/20 border-[#80A1C1]/40",
-      tagClass: "bg-[#80A1C1]/20 text-[#111827] border-[#80A1C1]/40",
-    },
-
-    Education: {
-      icon: "📚",
-      iconClass: "bg-sky-50 border-sky-200",
-      tagClass: "bg-sky-50 text-[#2596be] border-sky-200",
-    },
-
-    Other: {
-      icon: "✨",
-      iconClass: "bg-amber-50 border-amber-250",
-      tagClass: "bg-amber-50 text-[#D97706] border-amber-250",
-    },
-  };
-  const meta = categoryMeta[expense.category];
+  const meta = categoryConfig[expense.category];
   return (
     <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#111827]/10 shadow-xs hover:shadow-md hover:border-[#80A1C1]/50 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
       <div className="flex items-start sm:items-center gap-3.5 flex-1 min-w-0">

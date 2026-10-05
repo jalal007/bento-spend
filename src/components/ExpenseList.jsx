@@ -1,10 +1,9 @@
 import EmptyState from "./EmptyState";
 import ExpenseItem from "./ExpenseItem";
 import NotFoundState from "./NotFoundState";
+import { useExpenses } from "../context/ExpenseContext";
 
 export default function ExpenseList({
-  expenses,
-  setExpenses,
   setEditingId,
   setFormData,
   setShowAddExpenseModal,
@@ -16,6 +15,8 @@ export default function ExpenseList({
   setSort,
   setCategory,
 }) {
+  const { expenses } = useExpenses();
+
   let filtered = [...expenses];
 
   const totalEntries = expenses.length;
@@ -93,8 +94,6 @@ export default function ExpenseList({
           <ExpenseItem
             key={expense.id}
             expense={expense}
-            expenses={expenses}
-            setExpenses={setExpenses}
             setEditingId={setEditingId}
             setFormData={setFormData}
             setShowAddExpenseModal={setShowAddExpenseModal}
