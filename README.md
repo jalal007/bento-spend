@@ -69,10 +69,12 @@ bento-spend/
 │   ├── context/
 │   │   └── ExpenseContext.jsx
 │   │
+│   ├── data/
+│   │   └── data.js
+│   │
 │   ├── reducer/
 │   │   └── expenseReducer.js
 │   │
-│   ├── data.js
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
@@ -94,8 +96,6 @@ bento-spend/
 **Bento Spend** is a React-based expense tracking application designed to provide a simple and intuitive way to manage personal expenses.
 
 Users can add, edit, and delete expenses, while also searching, filtering, and sorting expense records. The application provides dynamic category-based icons & styling, displays meaningful UI states when there is no data or when no matching result is found.
-
-The project focuses on practicing **modern React concepts**, reusable component architecture, centralized state management, form handling, conditional rendering, and responsive UI development.
 
 ---
 
@@ -133,17 +133,6 @@ The project focuses on practicing **modern React concepts**, reusable component 
 - Reset filters and search
 - Dynamically update the expense list
 
-### 🏷️ Category Management
-
-Each expense category has its own:
-
-- Icon
-- Text color
-- Background color
-- Visual styling
-
-Category information is maintained through a centralized configuration instead of repeating conditional UI logic.
-
 ### 📊 Expense Summary
 
 The application provides an overview of expense data, including:
@@ -156,13 +145,9 @@ The application provides an overview of expense data, including:
 
 The application handles different data states separately:
 
-**Empty State**
+**Empty State**: Displayed when there are no expenses available.
 
-Displayed when there are no expenses available.
-
-**Not Found State**
-
-Displayed when expenses exist but the current search/filter criteria produce no matching results.
+**Not Found State**: Displayed when expenses exist but the current search/filter criteria produce no matching results.
 
 ### 📱 Responsive Design
 

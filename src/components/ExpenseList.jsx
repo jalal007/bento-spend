@@ -22,9 +22,12 @@ export default function ExpenseList({
   const totalEntries = expenses.length;
 
   /* Search */
-  if (search) {
+  const searchKeyword = search.trim().toLowerCase();
+  if (search && !searchKeyword) {
+    filtered = [];
+  } else if (searchKeyword) {
     filtered = filtered.filter((expense) =>
-      (expense.title || "").toLowerCase().includes(search.toLowerCase()),
+      (expense.title || "").toLowerCase().includes(searchKeyword),
     );
   }
 
